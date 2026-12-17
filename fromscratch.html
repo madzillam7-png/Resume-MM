@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Hop, a small original arcade game by Madeleine Moran.">
+  <title>Cloud Hop | Madeleine Moran</title>
+  <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+  <header class="topbar"><a href="index.html">← Madeleine’s portfolio</a><span>Personal project · Built from scratch</span></header>
+  <main>
+    <section class="intro panel" id="top">
+      <p class="eyebrow">A tiny arcade challenge</p>
+      <h1>Cloud<br><em>Hop</em></h1>
+      <p>Meet a little bird on a big garden flight. Tap, click, or press a key to flap between the gates, keep your run going, and see if you can beat your best score.</p>
+      <a class="button" href="webapp.html">Play Cloud Hop <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="story-grid" id="how-to-play">
+      <div class="panel story-copy">
+        <p class="eyebrow">01 / How to play</p>
+        <h2>Find your rhythm</h2>
+        <p>Cloud Hop is all about timing. Each flap nudges the bird upward, while gravity brings it back down. Make small adjustments and aim for the open space between each pair of garden gates.</p>
+        <ol class="checklist">
+          <li>Start your flight
+            <ul><li>Choose “Start flying” or tap the game area</li><li>Use Space, the up arrow, a click, or a tap to flap</li></ul>
+          </li>
+          <li>Pass through each gate
+            <ul><li>Watch the gap and adjust your timing</li><li>Each gate you clear adds a point</li></ul>
+          </li>
+          <li>Try another flight
+            <ul><li>Your best score is saved on this device</li><li>Start again and see if you can beat it</li></ul>
+          </li>
+        </ol>
+      </div>
+      <figure class="photo-card">
+        <img src="assets/img/cloud-hop.svg" alt="Illustration of a small bird flying between garden gates beneath clouds" loading="lazy">
+        <figcaption>Steady taps and good timing keep the flight going.</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel video-section">
+      <p class="eyebrow">02 / Video demo</p>
+      <h2>See how a similar game is built</h2>
+      <p>This YouTube tutorial demonstrates the kind of timing and canvas mechanics behind a flap-and-fly game.</p>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/3SsYZDJdeXk" title="JavaScript tutorial for a Flappy Bird style game" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="source-link">If playback is blocked, <a href="https://www.youtube.com/watch?v=3SsYZDJdeXk" target="_blank" rel="noopener">watch the game tutorial on YouTube</a>. When you’re ready, <a href="webapp.html">play Cloud Hop</a>.</p>
+    </section>
+
+    <section class="panel data-section">
+      <p class="eyebrow">03 / Interactive extra</p>
+      <h2>Explore the Netflix catalog</h2>
+      <p>Browse this interactive Tableau visualization of Netflix titles.</p>
+      <div class="tableauPlaceholder" id="viz1797546517737">
+        <noscript><a href="https://public.tableau.com/views/NetflixCatalogExplorer_17974700956750/NetflixCatalogExplorer"><img alt="Netflix Catalog Explorer visualization" src="https://public.tableau.com/static/images/Ne/NetflixCatalogExplorer_17974700956750/NetflixCatalogExplorer/1_rss.png" style="border: none"></a></noscript>
+        <object class="tableauViz" style="display:none">
+          <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+          <param name="embed_code_version" value="3">
+          <param name="site_root" value="">
+          <param name="name" value="NetflixCatalogExplorer_17974700956750/NetflixCatalogExplorer">
+          <param name="tabs" value="no">
+          <param name="toolbar" value="yes">
+          <param name="static_image" value="https://public.tableau.com/static/images/Ne/NetflixCatalogExplorer_17974700956750/NetflixCatalogExplorer/1.png">
+          <param name="animate_transition" value="yes">
+          <param name="display_static_image" value="yes">
+          <param name="display_spinner" value="yes">
+          <param name="display_overlay" value="yes">
+          <param name="display_count" value="yes">
+          <param name="language" value="en-US">
+        </object>
+      </div>
+      <p class="source-link">Interactive dashboard by Tableau Public. <a href="https://public.tableau.com/views/NetflixCatalogExplorer_17974700956750/NetflixCatalogExplorer" target="_blank" rel="noopener">Open the visualization on Tableau</a>.</p>
+      <script>
+        (() => {
+          const placeholder = document.getElementById('viz1797546517737');
+          const viz = placeholder.querySelector('object');
+          const resizeViz = () => {
+            viz.style.width = '100%';
+            viz.style.height = `${Math.round(placeholder.offsetWidth * 0.75)}px`;
+          };
+          resizeViz();
+          window.addEventListener('resize', resizeViz);
+          const tableauScript = document.createElement('script');
+          tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          viz.parentNode.insertBefore(tableauScript, viz);
+        })();
+      </script>
+    </section>
+
+    <section class="closing panel" id="takeaway"><p class="eyebrow">Ready to fly?</p><h2>One more round.</h2><p>Make a few careful moves, pass another gate, and see where your best score takes you.</p><div class="link-row"><a class="button" href="webapp.html">Play Cloud Hop ↗</a><a class="text-link" href="index.html">Back to my resume ↑</a></div></section>
+  </main>
+  <footer><a href="#top">Back to top ↑</a><span>Madeleine Moran · Cloud Hop</span></footer>
+</body>
+</html>
