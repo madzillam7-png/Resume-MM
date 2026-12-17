@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Brigham Young University campus illustration</title>
+  <desc id="desc">A blue and white illustration of a university campus beneath the Wasatch Mountains.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8bb7dc"/><stop offset="1" stop-color="#e8f1f7"/></linearGradient>
+    <linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#6d91ad"/><stop offset="1" stop-color="#304d6b"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#60856b"/><stop offset="1" stop-color="#264b3d"/></linearGradient>
+  </defs>
+  <rect width="1900" height="900" fill="url(#sky)"/>
+  <circle cx="1540" cy="170" r="85" fill="#fff" opacity=".45"/>
+  <path d="M0 430 180 315l120 85 210-220 190 250 170-170 180 180 210-290 240 280 190-180 210 180v210H0Z" fill="url(#mountain)"/>
+  <path d="m420 180 90 92-73-27-34 28-41-20-39 24Zm630 80 78 91-54-22-31 21-39-20-32 22Zm490-15 85 96-63-20-34 20-34-19-38 22Z" fill="#e9f2f7" opacity=".9"/>
+  <path d="M0 560q350-60 700 0t700 0q250-42 500 0v340H0Z" fill="url(#ground)"/>
+  <g fill="#f3f5f6" stroke="#d8e2e9" stroke-width="8">
+    <path d="M510 530h880v285H510z"/>
+    <path d="m465 540 485-150 485 150Z" fill="#fff"/>
+    <path d="M885 400h130v-78h-130z" fill="#f3f5f6"/>
+    <path d="M915 321h70v-56h-70z" fill="#fff"/>
+    <path d="m900 265 50-45 50 45Z" fill="#f3f5f6"/>
+  </g>
+  <g fill="#315b82"><path d="M600 610h85v205h-85zm150 0h85v205h-85zm150 0h85v205h-85zm150 0h85v205h-85zm150 0h85v205h-85z"/><path d="M930 485h40v65h-40z"/></g>
+  <path d="M0 820q380-90 760 0t760 0q190-45 380 0v80H0Z" fill="#233f36" opacity=".75"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="title desc">
+  <title id="title">Volleyball above a court</title>
+  <desc id="desc">An illustrated volleyball floats above a warm clay-colored court marked with boundary lines and a net.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce8e5"/><stop offset="1" stop-color="#f5e8d8"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c88763"/><stop offset="1" stop-color="#a95f48"/></linearGradient>
+    <radialGradient id="ball" cx="35%" cy="28%"><stop stop-color="#fff7cf"/><stop offset="1" stop-color="#e9c77e"/></radialGradient>
+    <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L16 16M16 0L0 16" stroke="#f8f5ed" stroke-opacity=".72" stroke-width="1.4"/></pattern>
+  </defs>
+  <rect width="900" height="680" fill="url(#sky)"/>
+  <circle cx="760" cy="125" r="76" fill="#fffefa" opacity=".6"/>
+  <path d="M0 390Q180 350 370 390T900 382V680H0Z" fill="url(#floor)"/>
+  <path d="M0 433Q210 394 450 430T900 416M0 612Q220 570 450 605T900 590M80 399V642M820 394V631" fill="none" stroke="#fff4df" stroke-width="7" opacity=".92"/>
+  <path d="M0 414L900 400V520L0 540Z" fill="url(#mesh)" opacity=".9"/>
+  <path d="M0 412L900 398M0 541L900 519" stroke="#fffefa" stroke-width="8"/>
+  <path d="M47 397V578M853 385V561" stroke="#445267" stroke-width="13"/>
+  <g transform="translate(466 242) rotate(-18)">
+    <circle r="100" fill="url(#ball)" stroke="#fffefa" stroke-width="8"/>
+    <path d="M-93-31Q-34-75 18-96M-97 28Q-31-7 4 7Q42 22 85 68M-45-89Q-17-41-37 2Q-53 37-75 66M52-85Q28-34 52 8Q67 34 91 40" fill="none" stroke="#bd684d" stroke-width="11" stroke-linecap="round"/>
+    <path d="M-72 68Q-29 40 7 53Q45 67 62 92" fill="none" stroke="#bd684d" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g fill="#fffefa" opacity=".75"><circle cx="184" cy="166" r="5"/><circle cx="225" cy="133" r="3"/><circle cx="686" cy="284" r="4"/></g>
+</svg>
