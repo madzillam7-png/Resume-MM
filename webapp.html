@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263448">
+<title>Cloud Hop | Madeleine Moran</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--navy:#263448;--cream:#f6f3ed;--paper:#fffefa;--orange:#c26a4d;--muted:#677384;--line:#dedbd3;--green:#47765d;--sun:#f6c961}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--cream);color:var(--navy);font:16px/1.6 'DM Sans',sans-serif}header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);background:var(--navy);color:white}.brand{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}.back{color:#f1b39b;text-decoration:none;font-size:.88rem}.back:hover{color:white}main{width:min(100% - 32px,1000px);margin:0 auto;padding:40px 0 56px}.eyebrow,.label{font:500 .72rem 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}.eyebrow{margin:0 0 8px}h1{font-size:clamp(2.7rem,7vw,4.6rem);line-height:1;letter-spacing:-.065em;margin:0 0 12px}h1 span{color:var(--orange)}.intro{max-width:650px;color:var(--muted);margin:0 0 25px}.game-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(14px,3vw,25px);box-shadow:0 16px 44px #2933480d}.hud{display:flex;align-items:center;justify-content:space-between;margin:0 auto 12px;max-width:900px}.score-block{display:flex;gap:24px}.score-unit{display:grid;gap:0}.label{font-size:.62rem;color:var(--muted)}.score-unit strong{font-size:1.3rem;line-height:1.3}.game-shell{position:relative;max-width:900px;margin:auto;border-radius:5px;overflow:hidden;background:#c5e4e5;touch-action:manipulation;cursor:pointer}.game-shell:focus-visible{outline:4px solid var(--orange);outline-offset:4px}canvas{display:block;width:100%;height:auto;aspect-ratio:9/5}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#1c2d3a36;text-align:center}.overlay[hidden]{display:none}.dialog{max-width:380px;padding:22px 27px;background:#fffefaed;border:1px solid white;border-radius:8px;box-shadow:0 12px 35px #19243826}.dialog h2{font-size:1.7rem;line-height:1.1;margin:0 0 7px}.dialog p{color:var(--muted);margin:0 0 16px;font-size:.93rem}.play-button{border:0;border-radius:4px;padding:12px 21px;background:var(--orange);color:white;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer}.play-button:hover{background:#a75239}.play-button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.help{display:flex;justify-content:space-between;gap:16px;max-width:900px;margin:13px auto 0;color:var(--muted);font-size:.84rem}.help strong{color:var(--navy)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.credit{margin-top:20px;color:#89919a;font-size:.74rem;text-align:center}
+@media(max-width:600px){header{height:58px}.brand{font-size:.65rem}main{padding-top:28px}.score-block{gap:13px}.hud{align-items:flex-end}.help{font-size:.76rem}.dialog{padding:16px 19px}.dialog h2{font-size:1.35rem}.dialog p{font-size:.83rem;margin-bottom:10px}.play-button{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="back" href="fromscratch.html">← Volleyball notes</a><div class="brand">Madeleine’s mini game</div></header>
+<main>
+  <p class="eyebrow">A tiny arcade challenge</p>
+  <h1>Cloud <span>Hop</span></h1>
+  <p class="intro">Keep your little bird in the air and guide it through the garden gates. Each gate you pass earns a point. How far can you fly?</p>
+  <section class="game-card" aria-label="Cloud Hop game">
+    <div class="hud"><span class="label">Garden flight</span><div class="score-block"><div class="score-unit"><span class="label">Score</span><strong id="score">0</strong></div><div class="score-unit"><span class="label">Best</span><strong id="best">0</strong></div></div></div>
+    <div class="game-shell" id="gameShell" role="button" tabindex="0" aria-label="Game area. Press Space, Arrow Up, or tap to flap.">
+      <canvas id="gameCanvas" width="900" height="500" aria-hidden="true"></canvas>
+      <div class="overlay" id="overlay"><div class="dialog"><h2 id="dialogTitle">Ready to hop?</h2><p id="dialogText">Tap, click, or press Space to flap. Slip between the garden gates!</p><button class="play-button" id="playButton" type="button">Start flying</button></div></div>
+    </div>
+    <div class="help"><span><strong>Flap:</strong> Space, ↑, click, or tap</span><span>A fresh run starts after a bump.</span></div>
+    <p class="sr-only" id="announcement" aria-live="polite"></p>
+  </section>
+  <p class="credit">An original, single-page mini game made for this portfolio.</p>
+</main>
+<script>
+(() => {
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const shell = document.getElementById('gameShell');
+  const overlay = document.getElementById('overlay');
+  const playButton = document.getElementById('playButton');
+  const scoreNode = document.getElementById('score');
+  const bestNode = document.getElementById('best');
+  const titleNode = document.getElementById('dialogTitle');
+  const textNode = document.getElementById('dialogText');
+  const announcement = document.getElementById('announcement');
+  const W = 900, H = 500, birdX = 220;
+  const gravity = 1450, flapPower = -440, pipeSpeed = 235, pipeWidth = 82, gapHeight = 166;
+  let bird, pipes, score = 0, best = 0, state = 'ready', previous = 0, spawnTimer = 0, time = 0;
+  try { best = Number(localStorage.getItem('cloudHopBest')) || 0; } catch (_) { best = 0; }
+  bestNode.textContent = best;
+
+  function reset() {
+    bird = { y: 245, velocity: 0, tilt: 0 };
+    pipes = [];
+    score = 0;
+    spawnTimer = .4;
+    time = 0;
+    scoreNode.textContent = '0';
+  }
+  reset();
+
+  function start() {
+    if (state === 'over') reset();
+    state = 'playing';
+    bird.velocity = flapPower;
+    overlay.hidden = true;
+    shell.focus({preventScroll:true});
+  }
+  function flap() {
+    if (state === 'ready' || state === 'over') { start(); return; }
+    bird.velocity = flapPower;
+  }
+  function endGame() {
+    if (state !== 'playing') return;
+    state = 'over';
+    if (score > best) {
+      best = score;
+      bestNode.textContent = best;
+      try { localStorage.setItem('cloudHopBest', String(best)); } catch (_) {}
+    }
+    titleNode.textContent = score ? 'Nice flying!' : 'Whoops!';
+    textNode.textContent = `You passed ${score} ${score === 1 ? 'gate' : 'gates'}. Your best is ${best}. Tap or press Space to try again.`;
+    playButton.textContent = 'Fly again';
+    overlay.hidden = false;
+    announcement.textContent = `Game over. Score ${score}. Best score ${best}.`;
+  }
+
+  function addPipe() {
+    const gapY = 120 + Math.random() * 245;
+    pipes.push({x:W + 20, gapY, scored:false});
+  }
+  function update(dt) {
+    if (state !== 'playing') return;
+    time += dt;
+    bird.velocity += gravity * dt;
+    bird.y += bird.velocity * dt;
+    bird.tilt = Math.max(-.45, Math.min(.95, bird.velocity / 650));
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) { addPipe(); spawnTimer = 1.55; }
+    for (const pipe of pipes) {
+      pipe.x -= pipeSpeed * dt;
+      const overlapsX = birdX + 17 > pipe.x && birdX - 17 < pipe.x + pipeWidth;
+      if (overlapsX && (bird.y - 14 < pipe.gapY - gapHeight/2 || bird.y + 14 > pipe.gapY + gapHeight/2)) endGame();
+      if (!pipe.scored && pipe.x + pipeWidth < birdX) {
+        pipe.scored = true;
+        score++;
+        scoreNode.textContent = score;
+        announcement.textContent = `Score ${score}`;
+      }
+    }
+    pipes = pipes.filter(pipe => pipe.x + pipeWidth > -10);
+    if (bird.y < 8 || bird.y > H - 54) endGame();
+  }
+
+  function roundedRect(x,y,w,h,r,color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x,y,w,h,r);
+    ctx.fill();
+  }
+  function drawBackground() {
+    const sky = ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,'#b9e0e4'); sky.addColorStop(.68,'#e2eddb'); sky.addColorStop(1,'#f6dca3');
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = '#fff6d5'; ctx.beginPath(); ctx.arc(735,104,47,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#d3e7d1';
+    for (let i=0;i<5;i++) {
+      const x = ((i*250 - (state === 'playing' ? time*17 : 0)) % (W+300)) - 100;
+      ctx.beginPath(); ctx.ellipse(x,378,210,90,0,Math.PI,Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = '#b8d4ad'; ctx.fillRect(0,424,W,76);
+    ctx.fillStyle = '#e4c98c'; ctx.fillRect(0,430,W,8);
+    ctx.fillStyle = '#8baa77';
+    for(let x=18;x<W;x+=38){ctx.beginPath();ctx.ellipse(x,463,4,13,0,0,Math.PI*2);ctx.fill();}
+  }
+  function drawPipe(pipe) {
+    const topH = pipe.gapY - gapHeight/2;
+    const bottomY = pipe.gapY + gapHeight/2;
+    const bottomH = H - bottomY - 58;
+    const green = ctx.createLinearGradient(pipe.x,0,pipe.x+pipeWidth,0);
+    green.addColorStop(0,'#47775e'); green.addColorStop(.28,'#79a66c'); green.addColorStop(1,'#4d805d');
+    ctx.fillStyle = green;
+    ctx.fillRect(pipe.x,0,pipeWidth,topH);
+    ctx.fillRect(pipe.x,bottomY,pipeWidth,bottomH);
+    roundedRect(pipe.x-7,topH-21,pipeWidth+14,23,4,'#527f5e');
+    roundedRect(pipe.x-7,bottomY-2,pipeWidth+14,23,4,'#527f5e');
+    ctx.fillStyle='#ffffff30';ctx.fillRect(pipe.x+12,0,7,Math.max(0,topH-24));ctx.fillRect(pipe.x+12,bottomY+22,7,Math.max(0,bottomH-22));
+  }
+  function drawBird() {
+    ctx.save();
+    ctx.translate(birdX,bird.y);
+    ctx.rotate(state === 'playing' ? bird.tilt : Math.sin(performance.now()/250)*.08);
+    // Tail
+    ctx.fillStyle='#e8a64e';ctx.beginPath();ctx.moveTo(-18,2);ctx.lineTo(-35,-7);ctx.lineTo(-31,7);ctx.lineTo(-38,15);ctx.lineTo(-16,12);ctx.fill();
+    // Body
+    ctx.fillStyle='#f4c65d';ctx.beginPath();ctx.ellipse(0,0,24,19,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#d89f45';ctx.lineWidth=2;ctx.stroke();
+    // Wing
+    ctx.fillStyle='#f9df91';ctx.beginPath();ctx.ellipse(-5,6,12,7,state==='playing'&&bird.velocity<0?-.45:.2,0,Math.PI*2);ctx.fill();
+    // Beak
+    ctx.fillStyle='#db7d4d';ctx.beginPath();ctx.moveTo(18,-2);ctx.lineTo(33,3);ctx.lineTo(18,8);ctx.closePath();ctx.fill();
+    // Eye
+    ctx.fillStyle='#fffefa';ctx.beginPath();ctx.arc(11,-8,6,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#263448';ctx.beginPath();ctx.arc(13,-8,2.5,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    drawBackground();
+    pipes.forEach(drawPipe);
+    drawBird();
+    if (state === 'playing') {
+      ctx.fillStyle='#26344844';ctx.font='500 14px "DM Mono",monospace';ctx.textAlign='center';ctx.fillText('KEEP HOPPING',W/2,38);
+    }
+  }
+  function frame(now) {
+    const dt = Math.min((now - previous)/1000 || 0, .035);
+    previous = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+  playButton.addEventListener('click', event => { event.stopPropagation(); start(); });
+  shell.addEventListener('pointerdown', event => { if (event.target !== playButton) { event.preventDefault(); flap(); } });
+  shell.addEventListener('keydown', event => {
+    if (event.code === 'Space' || event.code === 'ArrowUp') { event.preventDefault(); flap(); }
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.code === 'Space' || event.code === 'ArrowUp') && !shell.contains(document.activeElement) && document.activeElement !== playButton) {
+      event.preventDefault(); flap();
+    }
+  });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
